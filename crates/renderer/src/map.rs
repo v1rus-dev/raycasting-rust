@@ -1,6 +1,6 @@
 use macroquad::color::WHITE;
 use macroquad::prelude::draw_rectangle;
-use world::map::{Map, TileType};
+use map::map::{Map, TileType};
 
 pub fn render_map(map: &Map, scale: f32) {
     render_2d_map(map, scale);

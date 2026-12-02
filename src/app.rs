@@ -1,53 +1,31 @@
-use input::input_system::InputSystem;
-use player::player::Player;
-use player::player_controller::PlayerController;
-use world::map::Map;
-use crate::debug::Debug;
+use debug::debug::Debug;
+use input::input::Input;
+use renderer::render::render;
+use systems::systems::Systems;
+use world::world::World;
 
 pub struct App {
-    input_system: InputSystem,
-    player: Player,
-    player_controller: PlayerController,
-    map: Map,
+    // systems: System
+    world: World,
+    systems: Systems,
+    input: Input,
     debug: Debug,
 }
 
 impl App {
-    pub fn  new(input_system: InputSystem, player: Player, player_controller: PlayerController, map: Map, debug: Debug) -> Self {
+    pub fn  new(world: World, systems: Systems, input: Input, debug: Debug) -> Self {
         Self {
-            input_system,
-            player,
-            player_controller,
-            map,
+            world,
+            systems,
+            input,
             debug,
         }
     }
 
-    pub fn update(&mut self, delta_time: f32) {
-        self.input_system.read_inputs();
-        
-        self.player_controller.update(&mut self.player, &self.input_system, delta_time);
-    }
-    
-    pub fn get_player(&self) -> &Player {
-        &self.player
-    }
-    
-    pub fn get_mut_player(&mut self) -> &mut Player {
-        &mut self.player
-    }
-    
-    pub fn get_map(&self) -> &Map {
-        &self.map
-    }
-
-    
-    pub fn get_debug(&self) -> &Debug {
-        &self.debug
-    }
-
-    
-    pub fn get_input_system(&self) -> &InputSystem {
-        &self.input_system
+    pub fn update(&mut self, window_width: i32, window_height: i32, delta_time: f32) {
+        self.input.read_inputs();
+        self.systems.get_player_controller().update(self.world.get_player_mut(), &self.input, delta_time);
+        self.systems.get_sight_system().update(self.world.get_player(), self.world.get_sight_rays_mut());
+        render(window_width, window_height, &self.world, &self.debug);
     }
 }

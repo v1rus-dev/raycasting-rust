@@ -1,0 +1,12 @@
+[package]
+name = "systems"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+world = { path = "../world" }
+player = { path = "../player" }
+map = { path = "../map" }
+input = { path = "../input" }
+math = { path = "../math" }
+raycasting = { path = "../raycasting" }

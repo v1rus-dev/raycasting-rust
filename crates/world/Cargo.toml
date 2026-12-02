@@ -5,3 +5,7 @@ edition = "2024"
 
 [dependencies]
 thiserror = "2.0.21"
+map = { path = "../map" }
+player = { path = "../player" }
+raycasting = { path = "../raycasting" }
+math = { path = "../math" }

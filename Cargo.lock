@@ -69,6 +69,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "debug"
+version = "0.1.0"
+
+[[package]]
 name = "equivalent"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -191,6 +195,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "map"
+version = "0.1.0"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
 name = "math"
 version = "0.1.0"
 dependencies = [
@@ -257,7 +268,6 @@ dependencies = [
 name = "player"
 version = "0.1.0"
 dependencies = [
- "input",
  "math",
  "thiserror",
 ]
@@ -303,12 +313,12 @@ dependencies = [
 name = "raycaster"
 version = "0.1.0"
 dependencies = [
+ "debug",
  "input",
  "macroquad",
- "math",
- "player",
- "raycasting",
+ "map",
  "renderer",
+ "systems",
  "thiserror",
  "world",
 ]
@@ -317,6 +327,7 @@ dependencies = [
 name = "raycasting"
 version = "0.1.0"
 dependencies = [
+ "map",
  "math",
  "thiserror",
 ]
@@ -325,7 +336,9 @@ dependencies = [
 name = "renderer"
 version = "0.1.0"
 dependencies = [
+ "debug",
  "macroquad",
+ "map",
  "math",
  "player",
  "thiserror",
@@ -347,6 +360,18 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "systems"
+version = "0.1.0"
+dependencies = [
+ "input",
+ "map",
+ "math",
+ "player",
+ "raycasting",
+ "world",
 ]
 
 [[package]]
@@ -410,6 +435,10 @@ checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
 name = "world"
 version = "0.1.0"
 dependencies = [
+ "map",
+ "math",
+ "player",
+ "raycasting",
  "thiserror",
 ]
 

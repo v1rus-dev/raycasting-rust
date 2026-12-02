@@ -1,1 +1,21 @@
-/target
+# Rust / Cargo
+/target/
+**/target/
+**/*.rs.bk
+*.pdb
+
+# Лок-файлы вложенных крейтов (в workspace нужен только корневой Cargo.lock)
+crates/**/Cargo.lock
+
+# RustRover / JetBrains
+.idea/
+*.iml
+out/
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# Linux / прочее
+*~
+*.swp

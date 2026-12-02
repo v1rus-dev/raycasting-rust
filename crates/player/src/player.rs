@@ -1,17 +1,18 @@
+use std::f32::consts::TAU;
 use math::vec2::Vec2;
 
 pub struct Player {
     position: Vec2,
-    direction: f32,
+    rotation: f32,
     speed: f32,
     rotation_speed: f32,
 }
 
 impl Player {
-    pub fn new(position: Vec2, direction: f32, speed: f32, rotation_speed: f32) -> Self {
+    pub fn new(position: Vec2, rotation: f32, speed: f32, rotation_speed: f32) -> Self {
         Self {
             position,
-            direction,
+            rotation,
             speed,
             rotation_speed,
         }
@@ -26,16 +27,16 @@ impl Player {
         self.position = new_position;
     }
 
-    pub fn get_direction(&self) -> f32 {
-        self.direction
+    pub fn get_rotation(&self) -> f32 {
+        self.rotation
     }
 
-    pub fn get_vector_direction(&self) -> Vec2 {
-        Vec2::new(self.direction.cos(), self.direction.sin())
+    pub fn get_direction(&self) -> Vec2 {
+        Vec2::new(self.rotation.cos(), self.rotation.sin())
     }
 
-    pub fn update_direction(&mut self, rotation: f32) {
-        self.direction = rotation;
+    pub fn update_rotation(&mut self, rotation: f32) {
+        self.rotation = rotation.rem_euclid(TAU)
     }
 
     pub fn get_speed(&self) -> f32 {

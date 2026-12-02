@@ -4,19 +4,24 @@ version = "0.1.0"
 edition = "2024"
 
 [workspace]
-members = ["crates/input",
+members = [
+    "crates/debug",
+    "crates/input",
+    "crates/map",
     "crates/math",
-    "crates/player", "crates/raycasting",
+    "crates/player",
+    "crates/raycasting",
     "crates/renderer",
+    "crates/systems",
     "crates/world",
 ]
 
 [dependencies]
 macroquad = "0.4.16"
 thiserror = "2.0.21"
-math = { path = "crates/math" }
-player = { path = "crates/player" }
 renderer = { path = "crates/renderer" }
+systems = { path = "crates/systems" }
+map = { path = "crates/map" }
 world = { path = "crates/world" }
 input = { path = "crates/input" }
-raycasting = { path = "crates/raycasting" }
+debug = { path = "crates/debug" }

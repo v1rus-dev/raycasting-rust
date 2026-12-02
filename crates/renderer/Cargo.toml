@@ -9,3 +9,5 @@ macroquad = "0.4.16"
 player = { path = "../player" }
 math = { path = "../math" }
 world = { path = "../world" }
+map = { path = "../map" }
+debug = { path = "../debug" }

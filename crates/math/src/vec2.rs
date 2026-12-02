@@ -31,6 +31,12 @@ impl Vec2 {
         if len > 1e-6 { self * (1.0 / len) } else { Vec2::ZERO } // защита от деления на 0
     }
 
+    pub fn is_normalized(self) -> bool {
+        let epsilon = 1e-6;
+        let len = self.length();
+        (len - 1.0).abs() <= epsilon
+    }
+
     pub fn lerp(self, to: Vec2, t: f32) -> Vec2 { self + (to - self) * t }
 
     pub fn perpendicular(self) -> Vec2 {

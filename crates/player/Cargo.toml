@@ -6,4 +6,3 @@ edition = "2024"
 [dependencies]
 thiserror = "2.0.21"
 math = { path = "../math" }
-input = { path = "../input" }
