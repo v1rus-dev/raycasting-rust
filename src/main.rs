@@ -1,5 +1,6 @@
 use input::input_system::InputSystem;
 use macroquad::color::BLACK;
+use macroquad::input::{set_cursor_grab, show_mouse};
 use macroquad::prelude::get_frame_time;
 use macroquad::window::{Conf, clear_background, next_frame};
 use math::vec2::Vec2;
@@ -19,12 +20,17 @@ async fn main() {
     let map = load_map_from_file("maps/level1.txt").unwrap();
     let player = Player::new(
         Vec2::from_grid(map.get_spawn_position()),
-        Vec2::new(0.0, -1.0),
+        0.0,
         2.0,
+        2.0
     );
     let player_controller = PlayerController;
     let debug = Debug::new(true);
     let mut app = App::new(input_system, player, player_controller, map, debug);
+
+    show_mouse(false);
+    set_cursor_grab(true);
+
     loop {
         app.update(get_frame_time());
 

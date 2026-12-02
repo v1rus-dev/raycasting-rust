@@ -1,7 +1,4 @@
-use macroquad::input::{
-    KeyCode, MouseButton, is_key_down, is_key_pressed, is_mouse_button_down,
-    is_mouse_button_pressed, mouse_position,
-};
+use macroquad::input::{is_key_down, is_key_pressed, is_mouse_button_down, is_mouse_button_pressed, mouse_delta_position, mouse_position, KeyCode, MouseButton};
 use std::mem::swap;
 use math::vec2::Vec2;
 
@@ -9,6 +6,7 @@ use math::vec2::Vec2;
 pub struct InputSystem {
     actions: Vec<InputType>,
     mouse_position: Vec2,
+    mouse_delta_position: Vec2,
     actions_buffer: Vec<InputType>,
 }
 
@@ -59,12 +57,14 @@ impl InputSystem {
         Self {
             actions: Vec::with_capacity(16),
             mouse_position: Vec2::ZERO,
+            mouse_delta_position: Vec2::ZERO,
             actions_buffer: Vec::with_capacity(16),
         }
     }
 
     pub fn read_inputs(&mut self) {
         self.read_mouse_position();
+        self.read_mouse_delta_position();
         self.actions_buffer.clear();
 
         Self::process_keys(Self::HOLD_KEYS, is_key_down, &mut self.actions_buffer);
@@ -89,11 +89,20 @@ impl InputSystem {
         self.mouse_position
     }
 
+    pub fn mouse_delta_position(&self) -> Vec2 {
+        self.mouse_delta_position
+    }
+
     // ---------- внутреннее ----------
 
     fn read_mouse_position(&mut self) {
         let (x, y) = mouse_position();
         self.mouse_position = Vec2::new(x, y);
+    }
+
+    fn read_mouse_delta_position(&mut self) {
+        let vec2= mouse_delta_position();
+        self.mouse_delta_position = Vec2::new(vec2.x, vec2.y) * -1.0;
     }
 
     fn process_keys(

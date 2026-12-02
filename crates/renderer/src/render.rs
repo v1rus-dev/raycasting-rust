@@ -29,7 +29,7 @@ pub fn raycast(window_width: u16, player: &Player) -> Vec<(f32, f32)> {
 
 pub fn render_sight_direction(player: &Player, scale: f32) {
     let player_position = player.get_position() * scale;
-    let end_of_ray = player_position + (player.get_direction().normalized() * 30.0);
+    let end_of_ray = player_position + (player.get_vector_direction().normalized() * 30.0);
     draw_line(
         player_position.x,
         player_position.y,
